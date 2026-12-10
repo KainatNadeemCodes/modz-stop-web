@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <radialGradient id="bg1" cx="50%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#142334"/>
+      <stop offset="60%" stop-color="#090c12"/>
+      <stop offset="100%" stop-color="#040507"/>
+    </radialGradient>
+    <linearGradient id="glass1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#020408" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg1)"/>
+  <rect x="240" y="74" width="720" height="8" rx="4" fill="#e0f2fe" opacity="0.75"/>
+  <ellipse cx="600" cy="600" rx="420" ry="38" fill="#38bdf8" opacity="0.16"/>
+  <ellipse cx="600" cy="596" rx="355" ry="20" fill="#000000" opacity="0.9"/>
+  <g transform="translate(110, 145) scale(1.22)">
+    <rect x="112" y="138" width="26" height="72" rx="10" fill="#090b10" stroke="#1e293b" stroke-width="2"/>
+    <path d="M140 236 L140 140 L158 76 L512 76 L565 138 L674 146 L680 236 Z" fill="#0b0d12" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+    <path d="M174 92 L268 92 L268 142 L166 142 Z M282 92 L386 92 L386 142 L282 142 Z M400 92 L505 92 L542 142 L400 142 Z" fill="url(#glass1)" stroke="#38bdf8" stroke-width="2.6"/>
+    <circle cx="668" cy="176" r="10" fill="#e0f2fe"/>
+    <rect x="140" y="182" width="10" height="22" rx="3" fill="#ef4444"/>
+    <circle cx="232" cy="236" r="46" fill="#0b0d12" stroke="#1f2937" stroke-width="4"/>
+    <circle cx="232" cy="236" r="28" fill="#181c25" stroke="#64748b" stroke-width="2"/>
+    <circle cx="576" cy="236" r="46" fill="#0b0d12" stroke="#1f2937" stroke-width="4"/>
+    <circle cx="576" cy="236" r="28" fill="#181c25" stroke="#64748b" stroke-width="2"/>
+  </g>
+  <text x="64" y="728" fill="#38bdf8" font-family="monospace" font-size="20" letter-spacing="4">MODZ STOP LTD · DERBY STUDIO SHOWCASE</text>
+  <text x="1136" y="728" text-anchor="end" fill="#94a3b8" font-family="monospace" font-size="18">20% DARK SMOKE TINT</text>
+</svg>
