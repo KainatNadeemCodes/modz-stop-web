@@ -33,11 +33,11 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
                 {settings.businessName}
               </span>
             </div>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-300">
               {settings.description}
             </p>
 
-            <div className="mt-6 space-y-2.5 text-sm text-slate-300">
+            <div className="mt-6 space-y-3 text-base text-slate-200">
               <p className="flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 shrink-0 text-sky-400" />
                 <span>{settings.fullAddress}</span>

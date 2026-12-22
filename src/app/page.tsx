@@ -71,7 +71,7 @@ export default async function HomePage() {
       <SiteHeader settings={settings} />
 
       <main>
-        {/* ==================== 1. FULL-BLEED 3D STUDIO HERO ==================== */}
+        {/* ==================== 1. PHOTOREALISTIC G-WAGON HERO STUDIO ==================== */}
         <InteractiveStudioSection
           whatsappNumber={settings.whatsappNumber}
           businessName={settings.businessName}
@@ -80,57 +80,63 @@ export default async function HomePage() {
           openDaysSummary={settings.openDaysSummary}
         />
 
-        <div className="mx-auto max-w-7xl space-y-20 px-4 pt-12 sm:px-6 lg:px-8">
-          {/* ==================== 2. COMPACT STUDIO TELEMETRY STRIP ==================== */}
+        <div className="mx-auto max-w-7xl space-y-24 px-4 pt-14 sm:px-6 lg:px-8">
+          {/* ==================== 2. CLEAR STUDIO TELEMETRY STRIP ==================== */}
           <section
             aria-label="MODZ STOP LTD Key Studio Facts"
-            className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+            className="grid grid-cols-2 gap-4 lg:grid-cols-4"
           >
-            <div className="studio-glass flex items-center gap-3.5 rounded-2xl p-4 sm:p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sky-300">
-                <ShieldCheck className="h-5 w-5" />
+            <div className="studio-glass flex items-center gap-4 rounded-2xl p-5 sm:p-6">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-400/10 text-sky-300">
+                <ShieldCheck className="h-6 w-6" />
               </div>
               <div>
-                <p className="font-mono text-lg font-bold text-white sm:text-xl">
+                <p className="font-mono text-xl font-bold text-white sm:text-2xl">
                   99% UV
                 </p>
-                <p className="text-[11px] text-slate-400">Ceramic Film Block</p>
+                <p className="text-xs text-slate-300 sm:text-sm">
+                  Ceramic Film Block
+                </p>
               </div>
             </div>
 
-            <div className="studio-glass flex items-center gap-3.5 rounded-2xl p-4 sm:p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sky-300">
-                <Clock className="h-5 w-5" />
+            <div className="studio-glass flex items-center gap-4 rounded-2xl p-5 sm:p-6">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-400/10 text-sky-300">
+                <Clock className="h-6 w-6" />
               </div>
               <div>
-                <p className="font-mono text-lg font-bold text-white sm:text-xl">
+                <p className="font-mono text-xl font-bold text-white sm:text-2xl">
                   7 Days
                 </p>
-                <p className="text-[11px] text-slate-400">09:00 – 20:00 Open</p>
+                <p className="text-xs text-slate-300 sm:text-sm">
+                  09:00 – 20:00 Open
+                </p>
               </div>
             </div>
 
-            <div className="studio-glass flex items-center gap-3.5 rounded-2xl p-4 sm:p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sky-300">
-                <Wrench className="h-5 w-5" />
+            <div className="studio-glass flex items-center gap-4 rounded-2xl p-5 sm:p-6">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-400/10 text-sky-300">
+                <Wrench className="h-6 w-6" />
               </div>
               <div>
-                <p className="font-mono text-lg font-bold text-white sm:text-xl">
+                <p className="font-mono text-xl font-bold text-white sm:text-2xl">
                   {services.length} Services
                 </p>
-                <p className="text-[11px] text-slate-400">Under One Roof</p>
+                <p className="text-xs text-slate-300 sm:text-sm">
+                  Under One Roof
+                </p>
               </div>
             </div>
 
-            <div className="studio-glass flex items-center gap-3.5 rounded-2xl p-4 sm:p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sky-300">
-                <MapPin className="h-5 w-5" />
+            <div className="studio-glass flex items-center gap-4 rounded-2xl p-5 sm:p-6">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-400/10 text-sky-300">
+                <MapPin className="h-6 w-6" />
               </div>
               <div>
-                <p className="font-mono text-lg font-bold text-white sm:text-xl">
+                <p className="font-mono text-xl font-bold text-white sm:text-2xl">
                   {settings.postcode}
                 </p>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-300 sm:text-sm">
                   {settings.streetAddress}, {settings.city}
                 </p>
               </div>
@@ -153,45 +159,45 @@ export default async function HomePage() {
           <section id="services">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-sky-400">
-                  <Sparkles className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-sky-400 sm:text-sm">
+                  <Sparkles className="h-4 w-4" />
                   Derby Styling &amp; Protection
                 </span>
-                <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
                   What We Do.
                 </h2>
               </div>
-              <p className="font-mono text-xs text-slate-400">
+              <p className="font-mono text-sm text-slate-300">
                 Tap any service for specs, gallery &amp; FAQs
               </p>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-8">
               <ServiceBentoGrid services={services} />
             </div>
           </section>
 
           {/* ==================== 6. RECENT WORK SHOWCASE ==================== */}
           <section id="gallery-preview">
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-400">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-sky-400 sm:text-sm">
                   Studio Portfolio
                 </span>
-                <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
                   Recent Builds.
                 </h2>
               </div>
               <Link
                 href="/gallery"
-                className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition hover:border-sky-400/50 hover:text-sky-200"
+                className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-sky-400/50 hover:text-sky-200"
               >
-                Full Gallery
-                <ArrowRight className="h-3.5 w-3.5" />
+                View Full Gallery
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-8">
               <GalleryGrid
                 items={galleryItems}
                 services={services}
@@ -202,21 +208,21 @@ export default async function HomePage() {
 
           {/* ==================== 7. LOCATION & SMART HOURS ==================== */}
           <section id="location">
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-400">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-sky-400 sm:text-sm">
               Visit The Bay
             </span>
-            <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
               Find Us in {settings.city}.
             </h2>
 
-            <div className="mt-6 grid gap-5 lg:grid-cols-12">
+            <div className="mt-8 grid gap-6 lg:grid-cols-12">
               <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#080a0f] lg:col-span-7">
                 <iframe
                   title={`${settings.businessName} Derby Location Map`}
                   src={`https://maps.google.com/maps?q=${mapEmbedQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="h-[320px] w-full border-0 grayscale-[25%] invert-[92%] contrast-[92%] sm:h-[380px]"
+                  className="h-[380px] w-full border-0 grayscale-[25%] invert-[92%] contrast-[92%] sm:h-[440px]"
                 />
               </div>
 
@@ -229,39 +235,39 @@ export default async function HomePage() {
           {/* ==================== 8. VERIFIED REVIEWS ==================== */}
           {reviews.length > 0 ? (
             <section>
-              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-400">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-sky-400 sm:text-sm">
                 5.0★ Rated Studio
               </span>
-              <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-white">
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
                 Derby Drivers.
               </h2>
-              <div className="mt-6 grid gap-4 md:grid-cols-3">
+              <div className="mt-8 grid gap-5 md:grid-cols-3">
                 {reviews.map((review) => (
                   <article
                     key={review.id}
-                    className="studio-glass flex flex-col justify-between rounded-2xl p-5"
+                    className="studio-glass flex flex-col justify-between rounded-3xl p-6 sm:p-7"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs tracking-widest text-sky-300">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-sm tracking-widest text-sky-300">
                           {"★".repeat(review.rating)}
                         </span>
                         {review.vehicle ? (
-                          <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-slate-300">
+                          <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs text-slate-200">
                             {review.vehicle}
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-4 text-base leading-relaxed text-slate-200">
                         &ldquo;{review.comment}&rdquo;
                       </p>
                     </div>
-                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                      <span className="text-xs font-semibold text-white">
+                    <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+                      <span className="text-sm font-semibold text-white">
                         {review.authorName}
                       </span>
                       {review.serviceTag ? (
-                        <span className="font-mono text-[10px] text-sky-400">
+                        <span className="font-mono text-xs text-sky-400">
                           {review.serviceTag}
                         </span>
                       ) : null}
@@ -274,13 +280,13 @@ export default async function HomePage() {
 
           {/* ==================== 9. COMPACT COLLAPSED FAQS ==================== */}
           <section>
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-400">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-sky-400 sm:text-sm">
               Quick Answers
             </span>
-            <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-white">
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
               FAQs.
             </h2>
-            <div className="mt-5">
+            <div className="mt-6">
               <FaqAccordion faqs={HOME_FAQS} />
             </div>
           </section>

@@ -24,7 +24,7 @@ interface ServiceVisualMeta {
 
 const SERVICE_VISUALS: Record<string, ServiceVisualMeta> = {
   "window-tinting-derby": {
-    image: "/images/studio/service-tinting.jpg",
+    image: "/images/studio/gwagon-obsidian.jpg",
     microTag: "99% UV Block · 5% to 70% VLT",
     icon: <SunDim className="h-4 w-4 text-sky-300" />,
   },
@@ -68,21 +68,20 @@ export function ServiceBentoGrid({ services }: ServiceBentoGridProps) {
   const { openBooking } = useBookingModal();
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
       {services.map((service, index) => {
         const visual = SERVICE_VISUALS[service.slug] ?? {
-          image: "/images/studio/service-tinting.jpg",
+          image: "/images/studio/gwagon-obsidian.jpg",
           microTag: service.categoryLabel,
           icon: <Sparkles className="h-4 w-4 text-sky-300" />,
         };
 
-        // Top 2 flagship services span half-width each; next 3 span 2 cols each; final 2 span 3 cols each
         const spanClass =
           index < 2
-            ? "lg:col-span-3 min-h-[290px] sm:min-h-[340px]"
+            ? "lg:col-span-3 min-h-[340px] sm:min-h-[400px]"
             : index < 5
-            ? "lg:col-span-2 min-h-[250px] sm:min-h-[270px]"
-            : "lg:col-span-3 min-h-[250px] sm:min-h-[270px]";
+            ? "lg:col-span-2 min-h-[300px] sm:min-h-[340px]"
+            : "lg:col-span-3 min-h-[300px] sm:min-h-[340px]";
 
         return (
           <motion.article
@@ -99,50 +98,50 @@ export function ServiceBentoGrid({ services }: ServiceBentoGridProps) {
               src={service.heroImageUrl || visual.image}
               alt={`${service.title} in Derby by MODZ STOP LTD`}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-700 ease-out group-hover:scale-105 group-hover:opacity-95"
+              className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050609] via-[#050609]/60 to-[#050609]/25" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050609]/95 via-[#050609]/50 to-[#050609]/20" />
 
             {/* Top Icon & Price Pill */}
-            <div className="relative z-10 flex items-center justify-between gap-2 p-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/65 px-3 py-1.5 backdrop-blur-md">
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 p-5 sm:p-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-3.5 py-1.5 backdrop-blur-md">
                 {visual.icon}
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-200">
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-slate-100">
                   {service.categoryLabel}
                 </span>
               </div>
               {service.startingPrice ? (
-                <span className="rounded-full border border-sky-400/30 bg-black/70 px-3 py-1 font-mono text-[11px] font-medium text-sky-300 backdrop-blur-md">
+                <span className="rounded-full border border-sky-400/35 bg-black/75 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-300 backdrop-blur-md">
                   {service.startingPrice}
                 </span>
               ) : null}
             </div>
 
-            {/* Bottom Minimal Title & Actions */}
-            <div className="relative z-10 p-5 pt-10">
+            {/* Bottom Bold Title & Actions */}
+            <div className="relative z-10 p-5 pt-12 sm:p-6">
               <Link href={`/services/${service.slug}`} className="block">
-                <h3 className="font-display text-2xl font-bold tracking-tight text-white transition group-hover:text-sky-200 sm:text-[26px]">
+                <h3 className="font-display text-2xl font-bold tracking-tight text-white transition group-hover:text-sky-200 sm:text-3xl">
                   {service.title}
                 </h3>
-                <p className="mt-1 font-mono text-xs text-slate-300">
+                <p className="mt-1.5 font-mono text-sm text-slate-200">
                   {visual.microTag}
                 </p>
               </Link>
 
-              <div className="mt-4 flex items-center justify-between gap-2">
+              <div className="mt-5 flex items-center justify-between gap-3">
                 <Link
                   href={`/services/${service.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 transition hover:text-sky-300"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition hover:text-sky-300"
                 >
-                  Explore
-                  <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  Explore Details
+                  <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => openBooking({ service: service.title })}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/40 bg-black/65 px-3.5 py-1.5 text-xs font-semibold text-sky-300 backdrop-blur-md transition hover:bg-sky-400 hover:text-slate-950"
+                  className="inline-flex items-center gap-2 rounded-full border border-sky-400/45 bg-black/75 px-4 py-2 text-sm font-semibold text-sky-300 backdrop-blur-md transition hover:bg-sky-400 hover:text-slate-950"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
+                  <MessageCircle className="h-4 w-4" />
                   Book
                 </button>
               </div>

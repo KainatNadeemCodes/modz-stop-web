@@ -9,6 +9,7 @@ export interface WrapFinishOption {
   tagline: string;
   color: string;
   swatchGradient: string;
+  gwagonImage: string;
   metalness: number;
   roughness: number;
   clearcoat: number;
@@ -57,7 +58,8 @@ export const WRAP_FINISHES: WrapFinishOption[] = [
     finishLabel: "Mirror Gloss",
     tagline: "Deep showroom reflection.",
     color: "#0b0d12",
-    swatchGradient: "linear-gradient(135deg, #1f2430 0%, #050608 100%)",
+    swatchGradient: "linear-gradient(135deg, #272d3d 0%, #050608 100%)",
+    gwagonImage: "/images/studio/gwagon-obsidian.jpg",
     metalness: 0.55,
     roughness: 0.12,
     clearcoat: 1.0,
@@ -66,10 +68,11 @@ export const WRAP_FINISHES: WrapFinishOption[] = [
   {
     id: "satin-black",
     name: "Satin Black",
-    finishLabel: "Stealth Satin",
+    finishLabel: "Stealth Matte",
     tagline: "Stealth presence. Zero glare.",
     color: "#1b1f27",
-    swatchGradient: "linear-gradient(135deg, #323846 0%, #111318 100%)",
+    swatchGradient: "linear-gradient(135deg, #3b4252 0%, #111318 100%)",
+    gwagonImage: "/images/studio/gwagon-satin-black.jpg",
     metalness: 0.35,
     roughness: 0.46,
     clearcoat: 0.14,
@@ -82,6 +85,7 @@ export const WRAP_FINISHES: WrapFinishOption[] = [
     tagline: "Loud on purpose.",
     color: "#a80d1d",
     swatchGradient: "linear-gradient(135deg, #ef4444 0%, #7f0915 100%)",
+    gwagonImage: "/images/studio/gwagon-candy-red.jpg",
     metalness: 0.68,
     roughness: 0.14,
     clearcoat: 1.0,
@@ -93,7 +97,8 @@ export const WRAP_FINISHES: WrapFinishOption[] = [
     finishLabel: "Colour Shift",
     tagline: "A different colour from every angle.",
     color: "#33146e",
-    swatchGradient: "linear-gradient(135deg, #6366f1 0%, #2e1065 55%, #0f172a 100%)",
+    swatchGradient: "linear-gradient(135deg, #7c3aed 0%, #2e1065 55%, #0f172a 100%)",
+    gwagonImage: "/images/studio/gwagon-midnight-purple.jpg",
     metalness: 0.82,
     roughness: 0.15,
     clearcoat: 1.0,
@@ -106,35 +111,12 @@ export const WRAP_FINISHES: WrapFinishOption[] = [
     finishLabel: "OEM+ Gloss",
     tagline: "Clean motorsport heritage.",
     color: "#767d87",
-    swatchGradient: "linear-gradient(135deg, #9ca3af 0%, #525866 100%)",
+    swatchGradient: "linear-gradient(135deg, #aeb6c2 0%, #525866 100%)",
+    gwagonImage: "/images/studio/gwagon-nardo-grey.jpg",
     metalness: 0.22,
     roughness: 0.18,
     clearcoat: 0.95,
     clearcoatRoughness: 0.08,
-  },
-  {
-    id: "glacier-white",
-    name: "Glacier White",
-    finishLabel: "Pearl Gloss",
-    tagline: "Crisp contrast with dark glass.",
-    color: "#e6ecf5",
-    swatchGradient: "linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%)",
-    metalness: 0.18,
-    roughness: 0.16,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.07,
-  },
-  {
-    id: "racing-emerald",
-    name: "British Emerald",
-    finishLabel: "Deep Metallic",
-    tagline: "Bespoke performance gloss.",
-    color: "#094735",
-    swatchGradient: "linear-gradient(135deg, #10b981 0%, #064e3b 60%, #022c22 100%)",
-    metalness: 0.72,
-    roughness: 0.15,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.06,
   },
 ];
 
