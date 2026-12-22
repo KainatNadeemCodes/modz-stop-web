@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Camera,
@@ -8,6 +8,8 @@ import {
   Eye,
   Flame,
   MessageCircle,
+  Pause,
+  Play,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -26,14 +28,30 @@ interface InteractiveStudioSectionProps {
 // Pixel-aligned window pane paths mapped directly to the 16:9 Mercedes-AMG G-Class studio photographs (viewBox 1000 x 562.5)
 const GWAGON_REAR_WINDOWS = [
   // Rear cargo quarter glass
-  "M 203 193 L 269 189 L 256 260 L 191 260 Z",
+  "M 204 195 L 267 191 L 255 258 L 193 258 Z",
   // Rear passenger door glass
-  "M 292 188 L 364 184 L 355 258 L 286 259 Z",
+  "M 294 190 L 362 186 L 353 256 L 288 257 Z",
 ];
 
 // Front passenger/driver side glass (curving cleanly around the wing mirror)
 const GWAGON_FRONT_WINDOW =
-  "M 391 183 L 462 180 L 478 238 L 442 241 L 437 258 L 386 258 Z";
+  "M 392 185 L 460 182 L 476 237 L 442 240 L 437 256 L 388 256 Z";
+
+// Auto-showcase reel steps (inspired by tint_video.mp4)
+const SHOWCASE_SEQUENCE: Array<{
+  wrapId: string;
+  tintIndex: number;
+  focus: "tint" | "wrap";
+}> = [
+  { wrapId: "obsidian-gloss", tintIndex: 0, focus: "tint" }, // Clear 70%
+  { wrapId: "obsidian-gloss", tintIndex: 1, focus: "tint" }, // 50%
+  { wrapId: "obsidian-gloss", tintIndex: 3, focus: "tint" }, // 20% Dark Smoke
+  { wrapId: "obsidian-gloss", tintIndex: 4, focus: "tint" }, // 5% Limo
+  { wrapId: "satin-black", tintIndex: 3, focus: "wrap" }, // Satin Black
+  { wrapId: "candy-red", tintIndex: 3, focus: "wrap" }, // Candy Red
+  { wrapId: "midnight-purple", tintIndex: 3, focus: "wrap" }, // Midnight Purple
+  { wrapId: "nardo-grey", tintIndex: 3, focus: "wrap" }, // Nardo Grey
+];
 
 export function InteractiveStudioSection({
   whatsappNumber,
@@ -47,7 +65,27 @@ export function InteractiveStudioSection({
   const [previewFrontGlass, setPreviewFrontGlass] = useState<boolean>(false);
   const [showGlassOutline, setShowGlassOutline] = useState<boolean>(true);
   const [activeFocus, setActiveFocus] = useState<"tint" | "wrap">("tint");
+  const [motionPlaying, setMotionPlaying] = useState<boolean>(true);
+  const [autoShowcase, setAutoShowcase] = useState<boolean>(true);
+  const [sequenceStep, setSequenceStep] = useState<number>(2);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [isHovering, setIsHovering] = useState<boolean>(false);
+
+  // Continuous live showroom showcase cycling tint shades & wrap colours smoothly (pauses as soon as user picks manually)
+  useEffect(() => {
+    if (!autoShowcase || !motionPlaying) return;
+    const timer = setInterval(() => {
+      setSequenceStep((prev) => {
+        const next = (prev + 1) % SHOWCASE_SEQUENCE.length;
+        const step = SHOWCASE_SEQUENCE[next];
+        setWrapId(step.wrapId);
+        setTintIndex(step.tintIndex);
+        setActiveFocus(step.focus);
+        return next;
+      });
+    }, 3400);
+    return () => clearInterval(timer);
+  }, [autoShowcase, motionPlaying]);
 
   const wrapFinish = useMemo(
     () => WRAP_FINISHES.find((w) => w.id === wrapId) ?? WRAP_FINISHES[0],
@@ -85,7 +123,6 @@ export function InteractiveStudioSection({
     wrapFinish: `${wrapFinish.name} (${wrapFinish.finishLabel})`,
   });
 
-  // Realistic glass darkness mapping: Clear 70% stays near-transparent; 5% Limo turns deep glossy black
   const glassDarkness =
     tintShade.vlt >= 70
       ? 0.08
@@ -101,7 +138,7 @@ export function InteractiveStudioSection({
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -ny * 3.5, ry: nx * 4.5 });
+    setTilt({ rx: -ny * 4.5, ry: nx * 6 });
   };
 
   return (
@@ -110,7 +147,7 @@ export function InteractiveStudioSection({
       aria-label="Interactive Mercedes G-Class Window Tinting and Wrapping Studio"
       className="relative"
     >
-      {/* ==================== FULL-WIDTH PHOTOREALISTIC G-WAGON HERO ==================== */}
+      {/* ==================== FULL-WIDTH ANIMATED G-WAGON HERO ==================== */}
       <div className="relative overflow-hidden border-b border-white/10 bg-[#050609]">
         {/* Editorial Hero Header Strip */}
         <div className="mx-auto max-w-7xl px-4 pb-5 pt-6 sm:px-6 sm:pt-8 lg:px-8">
@@ -155,126 +192,186 @@ export function InteractiveStudioSection({
           </div>
         </div>
 
-        {/* Large Photorealistic G-Wagon Showcase Frame (Exact 16:9 Ratio = 100% Pixel-Locked Tint Mask!) */}
+        {/* Large Photorealistic G-Wagon Showcase with Continuous Cinema 3D Glide + Light Sweep */}
         <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
           <div
+            onMouseEnter={() => setIsHovering(true)}
             onMouseMove={handleMouseMove}
-            onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-            style={{ perspective: "1400px" }}
+            onMouseLeave={() => {
+              setIsHovering(false);
+              setTilt({ rx: 0, ry: 0 });
+            }}
+            style={{ perspective: "1200px" }}
             className="relative overflow-hidden rounded-3xl border border-white/15 bg-black shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
           >
-            <motion.div
-              animate={{
-                rotateX: tilt.rx,
-                rotateY: tilt.ry,
-              }}
-              transition={{ type: "spring", stiffness: 120, damping: 20 }}
-              className="relative aspect-[16/9] w-full overflow-hidden bg-black"
-            >
-              {/* Stacked Pixel-Aligned G-Wagon Finishes for Instant Butter-Smooth Crossfade */}
-              {WRAP_FINISHES.map((finish) => {
-                const isActive = finish.id === wrapFinish.id;
-                return (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    key={finish.id}
-                    src={finish.gwagonImage}
-                    alt={`Mercedes-AMG G-Class in ${finish.name} ${finish.finishLabel} with ${tintShade.label} window tint at MODZ STOP LTD Derby`}
-                    loading={finish.id === "obsidian-gloss" ? "eager" : "lazy"}
-                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out ${
-                      isActive ? "opacity-100" : "pointer-events-none opacity-0"
-                    }`}
-                  />
-                );
-              })}
-
-              {/* Pixel-Locked Ceramic Window Tint & Glowing Cyan Cut Outline Overlay */}
-              <svg
-                viewBox="0 0 1000 562.5"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full"
+            {/* Outer aspect-[16/9] Viewport */}
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
+              {/* Animated 3D Camera Motion Wrapper (Image + Pixel-Locked Tint SVG move in unison!) */}
+              <motion.div
+                animate={
+                  !motionPlaying
+                    ? { scale: 1.02, x: "0%", y: "0%", rotateX: 0, rotateY: 0 }
+                    : isHovering
+                    ? {
+                        scale: 1.07,
+                        x: "0%",
+                        y: "0%",
+                        rotateX: tilt.rx,
+                        rotateY: tilt.ry,
+                      }
+                    : {
+                        scale: [1.04, 1.1, 1.06, 1.1, 1.04],
+                        x: ["-1.6%", "1.6%", "-0.9%", "1.3%", "-1.6%"],
+                        y: ["-0.6%", "0.7%", "-0.4%", "0.5%", "-0.6%"],
+                        rotateY: [-3.2, 3.2, -2.0, 2.6, -3.2],
+                        rotateX: [0.9, -0.7, 0.8, -0.5, 0.9],
+                      }
+                }
+                transition={
+                  isHovering || !motionPlaying
+                    ? { type: "spring", stiffness: 120, damping: 20 }
+                    : {
+                        duration: 14,
+                        ease: "easeInOut",
+                        repeat: Infinity,
+                      }
+                }
+                style={{ transformStyle: "preserve-3d" }}
+                className="relative h-full w-full will-change-transform"
               >
-                <defs>
-                  <linearGradient
-                    id="gwagonGlassSheen"
-                    x1="0"
-                    y1="0"
-                    x2="0.2"
-                    y2="1"
-                  >
-                    <stop offset="0%" stopColor="#e0f2fe" stopOpacity="0.22" />
-                    <stop offset="35%" stopColor="#38bdf8" stopOpacity="0.05" />
-                    <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-                  </linearGradient>
-                  <filter id="cyanLaserGlow">
-                    <feGaussianBlur stdDeviation="2.5" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
+                {/* Stacked Pixel-Aligned G-Wagon Finishes for Smooth Crossfade */}
+                {WRAP_FINISHES.map((finish) => {
+                  const isActive = finish.id === wrapFinish.id;
+                  return (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      key={finish.id}
+                      src={finish.gwagonImage}
+                      alt={`Mercedes-AMG G-Class in ${finish.name} ${finish.finishLabel} with ${tintShade.label} window tint at MODZ STOP LTD Derby`}
+                      loading={finish.id === "obsidian-gloss" ? "eager" : "lazy"}
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${
+                        isActive ? "opacity-100" : "pointer-events-none opacity-0"
+                      }`}
+                    />
+                  );
+                })}
 
-                {/* Rear Quarter & Rear Passenger Windows (Live Tint Shade) */}
-                {GWAGON_REAR_WINDOWS.map((d, idx) => (
-                  <g key={idx}>
-                    <path
-                      d={d}
-                      fill="#04070d"
-                      fillOpacity={glassDarkness}
-                      style={{ transition: "fill-opacity 240ms ease" }}
-                    />
-                    <path
-                      d={d}
-                      fill="url(#gwagonGlassSheen)"
-                      fillOpacity={Math.min(1, glassDarkness + 0.15)}
-                    />
-                    {showGlassOutline ? (
+                {/* Pixel-Locked Ceramic Window Tint & Glowing Cyan Laser Outline Overlay */}
+                <svg
+                  viewBox="0 0 1000 562.5"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                >
+                  <defs>
+                    <linearGradient
+                      id="gwagonGlassSheen"
+                      x1="0"
+                      y1="0"
+                      x2="0.2"
+                      y2="1"
+                    >
+                      <stop offset="0%" stopColor="#e0f2fe" stopOpacity="0.24" />
+                      <stop offset="35%" stopColor="#38bdf8" stopOpacity="0.06" />
+                      <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+                    </linearGradient>
+                    <filter id="cyanLaserGlow">
+                      <feGaussianBlur stdDeviation="2.4" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  {GWAGON_REAR_WINDOWS.map((d, idx) => (
+                    <g key={idx}>
                       <path
                         d={d}
+                        fill="#04070d"
+                        fillOpacity={glassDarkness}
+                        style={{ transition: "fill-opacity 400ms ease" }}
+                      />
+                      <path
+                        d={d}
+                        fill="url(#gwagonGlassSheen)"
+                        fillOpacity={Math.min(1, glassDarkness + 0.15)}
+                      />
+                      {showGlassOutline ? (
+                        <motion.path
+                          d={d}
+                          fill="none"
+                          stroke="#38bdf8"
+                          strokeWidth="2.4"
+                          strokeLinejoin="round"
+                          filter="url(#cyanLaserGlow)"
+                          animate={
+                            motionPlaying
+                              ? {
+                                  strokeOpacity:
+                                    activeFocus === "tint"
+                                      ? [0.55, 1, 0.55]
+                                      : [0.22, 0.5, 0.22],
+                                }
+                              : { strokeOpacity: activeFocus === "tint" ? 0.9 : 0.35 }
+                          }
+                          transition={{
+                            duration: 2.6,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
+                        />
+                      ) : null}
+                    </g>
+                  ))}
+
+                  <g>
+                    <path
+                      d={GWAGON_FRONT_WINDOW}
+                      fill="#04070d"
+                      fillOpacity={previewFrontGlass ? glassDarkness : 0.08}
+                      style={{ transition: "fill-opacity 400ms ease" }}
+                    />
+                    {previewFrontGlass ? (
+                      <path d={GWAGON_FRONT_WINDOW} fill="url(#gwagonGlassSheen)" />
+                    ) : null}
+                    {showGlassOutline && previewFrontGlass ? (
+                      <path
+                        d={GWAGON_FRONT_WINDOW}
                         fill="none"
                         stroke="#38bdf8"
-                        strokeWidth="2.4"
-                        strokeOpacity={activeFocus === "tint" ? 0.9 : 0.35}
+                        strokeWidth="2.2"
+                        strokeLinejoin="round"
+                        strokeOpacity="0.8"
                         filter="url(#cyanLaserGlow)"
-                        style={{ transition: "stroke-opacity 240ms ease" }}
                       />
                     ) : null}
                   </g>
-                ))}
+                </svg>
 
-                {/* Front Side Window (UK-legal clear by default, or tinted when preview toggled) */}
-                <g>
-                  <path
-                    d={GWAGON_FRONT_WINDOW}
-                    fill="#04070d"
-                    fillOpacity={previewFrontGlass ? glassDarkness : 0.08}
-                    style={{ transition: "fill-opacity 240ms ease" }}
+                {/* Animated Overhead Studio Light Reflection Sweep */}
+                {motionPlaying ? (
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{ x: ["-130%", "230%"] }}
+                    transition={{
+                      duration: 5.5,
+                      repeat: Infinity,
+                      repeatDelay: 2.2,
+                      ease: "easeInOut",
+                    }}
+                    className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-sky-100/[0.11] to-transparent blur-xl"
                   />
-                  {previewFrontGlass ? (
-                    <path d={GWAGON_FRONT_WINDOW} fill="url(#gwagonGlassSheen)" />
-                  ) : null}
-                  {showGlassOutline && previewFrontGlass ? (
-                    <path
-                      d={GWAGON_FRONT_WINDOW}
-                      fill="none"
-                      stroke="#38bdf8"
-                      strokeWidth="2.2"
-                      strokeOpacity="0.75"
-                      filter="url(#cyanLaserGlow)"
-                    />
-                  ) : null}
-                </g>
-              </svg>
+                ) : null}
+              </motion.div>
 
               {/* Subtle Bottom Vignette for Crisp HUD Readability */}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
 
-              {/* Top-Left Live HUD Callout (Just like tint_video.mp4!) */}
+              {/* Top-Left Live HUD Callout */}
               <div className="pointer-events-none absolute left-4 top-4 z-10 sm:left-6 sm:top-6">
                 <div className="studio-glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs font-semibold text-sky-300 sm:text-sm">
-                  <span className="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]" />
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]" />
                   {activeFocus === "tint"
                     ? `G-CLASS TINT · ${tintShade.shortLabel}`
                     : `${wrapFinish.name.toUpperCase()} · ${wrapFinish.finishLabel.toUpperCase()}`}
@@ -284,17 +381,55 @@ export function InteractiveStudioSection({
                 </p>
               </div>
 
-              {/* Top-Right Glass Outline Toggle */}
-              <div className="absolute right-4 top-4 z-20 hidden sm:block sm:right-6 sm:top-6">
+              {/* Top-Right Live Motion & Laser Outline Controls */}
+              <div className="absolute right-3 top-3 z-20 flex flex-wrap items-center justify-end gap-2 sm:right-6 sm:top-6">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !motionPlaying;
+                    setMotionPlaying(next);
+                    if (next) setAutoShowcase(true);
+                  }}
+                  className="studio-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-mono text-xs font-medium text-slate-100 transition hover:border-sky-400/60 hover:text-sky-200"
+                >
+                  {motionPlaying ? (
+                    <>
+                      <Pause className="h-3.5 w-3.5 text-sky-400" />
+                      <span>{autoShowcase ? "Live Reel: ON" : "Motion: ON"}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="h-3.5 w-3.5 text-sky-400" />
+                      <span>Play Motion</span>
+                    </>
+                  )}
+                </button>
+
                 <button
                   type="button"
                   onClick={() => setShowGlassOutline((v) => !v)}
-                  className="studio-glass inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs font-medium text-slate-100 transition hover:border-sky-400/60 hover:text-sky-200"
+                  className="studio-glass hidden items-center gap-1.5 rounded-full px-3.5 py-2 font-mono text-xs font-medium text-slate-100 transition hover:border-sky-400/60 hover:text-sky-200 sm:inline-flex"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-sky-400" />
                   {showGlassOutline ? "Laser Outline: ON" : "Laser Outline: OFF"}
                 </button>
               </div>
+
+              {/* Showcase Step Progress Dots */}
+              {autoShowcase && motionPlaying ? (
+                <div className="pointer-events-none absolute inset-x-0 bottom-20 z-20 hidden justify-center gap-1.5 md:flex">
+                  {SHOWCASE_SEQUENCE.map((_, idx) => (
+                    <span
+                      key={idx}
+                      className={`h-1 rounded-full transition-all duration-300 ${
+                        idx === sequenceStep
+                          ? "w-7 bg-sky-400 shadow-[0_0_8px_#38bdf8]"
+                          : "w-2 bg-white/25"
+                      }`}
+                    />
+                  ))}
+                </div>
+              ) : null}
 
               {/* Bottom Floating Studio Spec Bar */}
               <div className="pointer-events-none absolute inset-x-4 bottom-4 z-20 hidden justify-center md:flex">
@@ -318,7 +453,7 @@ export function InteractiveStudioSection({
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
@@ -354,6 +489,7 @@ export function InteractiveStudioSection({
                       key={finish.id}
                       type="button"
                       onClick={() => {
+                        setAutoShowcase(false);
                         setWrapId(finish.id);
                         setActiveFocus("wrap");
                       }}
@@ -417,6 +553,7 @@ export function InteractiveStudioSection({
                   value={tintIndex}
                   aria-label="Select window tint shade percentage"
                   onChange={(e) => {
+                    setAutoShowcase(false);
                     setTintIndex(Number(e.target.value));
                     setActiveFocus("tint");
                   }}
@@ -430,6 +567,7 @@ export function InteractiveStudioSection({
                         key={shade.id}
                         type="button"
                         onClick={() => {
+                          setAutoShowcase(false);
                           setTintIndex(idx);
                           setActiveFocus("tint");
                         }}
@@ -454,6 +592,7 @@ export function InteractiveStudioSection({
                 <button
                   type="button"
                   onClick={() => {
+                    setAutoShowcase(false);
                     setPreviewFrontGlass((v) => !v);
                     setActiveFocus("tint");
                   }}
